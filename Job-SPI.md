@@ -1,0 +1,56 @@
+## mossrose任务扩展
+Mossrose内置了三种任务类型，并支持用户自定义扩展新的任务类型
+#### 内置任务类型
+* SimpleJob
+ * 简单任务
+* DistributedJob
+ * 分布式任务，通过Slicer将作业分隔成多个子任务，子任务在集群内分布执行
+* StreamingJob
+ * 分布式流式任务，解决分片非常多时DistributedJob内存占用大的问题
+
+#### 扩展
+##### 新建任务类型
+实现接口`com.jiuxian.mossrose.job.MJob`
+```
+package your.domain;
+import com.jiuxian.mossrose.job.MJob;
+
+public interface YourJob extends MJob{
+    // execute method
+}
+```
+
+参考
+- `com.jiuxian.mossrose.job.SimpleJob`
+- `com.jiuxian.mossrose.job.DistributedJob`
+- `com.jiuxian.mossrose.job.StreamingJob`
+
+##### 新建任务类型的Handler
+实现接口`com.jiuxian.mossrose.job.handler.MJobHandler<T extends MJob>`
+```
+package your.domain;
+
+import com.jiuxian.mossrose.compute.GridComputer;
+
+public class YourJobHandler implements MJobHandler<YourJob> {
+
+	@Override
+	public void handle(YourJob mJob, GridComputer gridComputer) {
+		// Handle the job
+	}
+
+}
+
+```
+参考
+- `com.jiuxian.mossrose.job.handler.SimpleJobHandler`
+- `com.jiuxian.mossrose.job.handler.DistributedJobHandler`
+- `com.jiuxian.mossrose.job.handler.StreamingJobHandler`
+
+##### 注册任务类型
+在classpath下新建文件`META-INF/mossrose/mjob-handler.register`
+```
+your.domain.YourJob=your.domain.YourJobHandler
+```
+
+##### 编写任务实现自定义任务类型`YourJob`即可
