@@ -1,5 +1,14 @@
 ## Quick Start
 
+#### Installation
+```
+<dependency>
+  <groupId>com.jiuxian</groupId>
+  <artifactId>mossrose</artifactId>
+  <version>2.3.6-RELEASE</version>
+</dependency>
+```
+
 #### Implement a simple job
 ```
 public class SimpleExampleJob implements SimpleJob {
