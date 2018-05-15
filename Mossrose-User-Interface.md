@@ -44,3 +44,13 @@ http://localhost:7758/test/1/pause
 ```
 http://localhost:7758/test/1/resume
 ```
+
+#### Find job metrics
+```
+http://localhost:7758/metrics
+```
+
+#### See cluster info
+```
+http://localhost:7758/cluster
+```
