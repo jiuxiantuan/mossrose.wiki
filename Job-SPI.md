@@ -7,6 +7,8 @@ Mossrose内置了三种任务类型，并支持用户自定义扩展新的任务
  * 分布式任务，通过Slicer将作业分隔成多个子任务，子任务在集群内分布执行
 * StreamingJob
  * 分布式流式任务，解决分片非常多时DistributedJob内存占用大的问题
+* MapReduceJob
+ * Map -> Execute -> Reduce
 
 #### 扩展
 ##### 新建任务类型
