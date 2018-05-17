@@ -10,12 +10,12 @@ Mossrose内置了三种任务类型，并支持用户自定义扩展新的任务
 
 #### 扩展
 ##### 新建任务类型
-实现接口`com.jiuxian.mossrose.job.MJob`
+实现接口`com.jiuxian.mossrose.job.RunnableJob`
 ```
 package your.domain;
-import com.jiuxian.mossrose.job.MJob;
+import com.jiuxian.mossrose.job.RunnableJob;
 
-public interface YourJob extends MJob{
+public interface YourJob extends RunnableJob{
     // execute method
 }
 ```
@@ -26,26 +26,28 @@ public interface YourJob extends MJob{
 - `com.jiuxian.mossrose.job.StreamingJob`
 
 ##### 新建任务类型的Handler
-实现接口`com.jiuxian.mossrose.job.handler.MJobHandler<T extends MJob>`
+实现接口`com.jiuxian.mossrose.job.handler.Handler<T extends RunnableJob>`
 ```
 package your.domain;
 
 import com.jiuxian.mossrose.compute.GridComputer;
 
-public class YourJobHandler implements MJobHandler<YourJob> {
+public class YourJobHandler implements Handler<YourJob> {
 
 	@Override
-	public void handle(YourJob mJob, GridComputer gridComputer) {
+	public void handle(JobExecutor<YourJob> jobExecutor) {
 		// Handle the job
+                jobExecutor.run(yourJob -> {/* do handle */});
 	}
 
 }
 
 ```
 参考
-- `com.jiuxian.mossrose.job.handler.SimpleJobHandler`
-- `com.jiuxian.mossrose.job.handler.DistributedJobHandler`
-- `com.jiuxian.mossrose.job.handler.StreamingJobHandler`
+- `com.jiuxian.mossrose.job.handler.impl.SimpleJobHandler`
+- `com.jiuxian.mossrose.job.handler.impl.DistributedJobHandler`
+- `com.jiuxian.mossrose.job.handler.impl.StreamingJobHandler`
+- `com.jiuxian.mossrose.job.handler.impl.MapReduceJobHandler`
 
 ##### 注册任务类型
 在classpath下新建文件`META-INF/mossrose/mjob-handler.register`
